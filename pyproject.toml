@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inkflow-blog-agent"
+version = "1.0.0"
+description = "InkFlow: Enterprise multi-agent automated technical blog publisher built with Google ADK"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+authors = [
+    {name = "InkFlow Contributors"}
+]
+dependencies = [
+    "google-adk>=1.16.0",
+    "google-genai>=1.36.0",
+    "pydantic>=2.9.0",
+    "structlog>=24.4.0",
+    "sqlalchemy>=2.0.35",
+    "aiosqlite>=0.20.0",
+    "opentelemetry-api>=1.27.0",
+    "opentelemetry-sdk>=1.27.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.27.0",
+    "opentelemetry-exporter-gcp-trace>=1.7.0",
+    "google-cloud-secret-manager>=2.21.0",
+    "google-cloud-dlp>=3.24.0",
+    "google-cloud-modelarmor>=0.1.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+postgres = [
+    "asyncpg>=0.30.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+]
+
+[project.scripts]
+inkflow-cli = "inkflow.runner:cli_main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["inkflow*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-ra -q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101"]

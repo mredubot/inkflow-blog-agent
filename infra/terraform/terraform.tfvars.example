@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars (ignored by git) and replace with your sandbox GCP project values.
+project_id         = "your-sandbox-gcp-project-id"
+region             = "us-central1"
+environment        = "dev"
+service_name       = "inkflow-blog-agent"
+container_image    = "us-central1-docker.pkg.dev/your-sandbox-gcp-project-id/inkflow-blog-agent/inkflow:latest"
+cloud_sql_tier     = "db-f1-micro"
+enable_cloud_dlp   = true
+enable_cloud_trace = true
